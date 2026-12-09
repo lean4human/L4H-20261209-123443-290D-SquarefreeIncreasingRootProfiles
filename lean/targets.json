@@ -24,6 +24,30 @@
           "value": "该分类精确判定对哪些平方自由长度，细分性质给出了递增根谱的全部限制。"
         }
       },
+      "review": {
+        "boundary_cases": "Length one is included. The endpoint divisors one and n are excluded from ProperDivisor. The empty upset is available, admissible fibers are nonempty, zero coefficients are allowed, and the first arithmetic alternative covers the zero-prime case.",
+        "correspondence": {
+          "conclusion": "The arithmetic-classification clause records AllProfiles n ↔ primeFactors.card ≤ 2 ∨ the ordered-prime product alternative with the negated nonnegative linear-span condition.",
+          "correspondence": "squarefree-domain maps the positive squarefree hypotheses on n. divisor-poset-and-upward-closure maps the proper-divisor poset and upward closure inside it. equal-increasing-fibers maps the partition into equal, nonempty, strictly increasing subsequences. exact-profile-universality maps set equality to the chosen upset with a permutation witness for each upset. arithmetic-classification maps the biconditional with the two arithmetic alternatives.",
+          "definitions": "The divisor-poset clause supplies ProperDivisor and ProperDivisorUpset, the fiber clause supplies IncreasingRoot, and the exact-profile clause supplies RootProfile and AllProfiles.",
+          "hypotheses": "The squarefree-domain clause supplies ∀ n : ℕ, 0 < n → Squarefree n →. Eligible root counts satisfy 1 < k < n and k ∣ n, while each increasing-root fiber has size n/k.",
+          "reviewer": "site-review-Q5zEh-uozeZWPkJ_-wjJGqyRjES-Hn8JoLhiutZmpGU",
+          "scope": "The retained scope is positive squarefree lengths, including length one, with the paper question, Lemma 5.1 credit, and the pinned TrureTuring arithmetic classification preserved.",
+          "source_statement": "The first question in §5.2 asks when every upward-closed subset of P(n) corresponds to E*(π) for some π∈S_n, and the frozen statement specializes this question to positive squarefree n."
+        },
+        "dependencies": "The frozen checks use Mathlib squarefreeness, finite sets, Fin orders, Equiv.Perm, prime-factor finsets, and primality. The source anchors are §1.2 p. 2, §5.1 p. 31, §5.2 p. 33, and the pinned TrureTuring dossier.",
+        "domains": "n ranges over ℕ. Fin n carries the positions and values of permutations. Root counts, divisors, coefficients, and prime-factor expressions use ℕ, and n.primeFactors.card counts distinct prime factors.",
+        "evidence": {
+          "audit_sha256": "d11ae1c9936d1da515bf5596c6c9bbd2dc041768adc34dada862a1126377128a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cae154f4a90c63d51c0877822e7f970292bf8d94bda95eccb014460b03b548f5"
+        },
+        "nonvacuity": "The domain contains length one, every positive prime length, and composite examples such as six and thirty. At length six the divisors two and three are incomparable, and the arithmetic examples 2·3·5 and 3·5·7 distinguish the two three-prime tests.",
+        "preparer": "site-publication-b7eb0a05636fd9b9c0368af4f23ebb2adcbbb243",
+        "reviewer": "site-review-Q5zEh-uozeZWPkJ_-wjJGqyRjES-Hn8JoLhiutZmpGU",
+        "source_sha256": "2c27918b7c981194bc4131aa572e08ec15da33c36bd3573a28b7f5337ac7048c",
+        "target_digest": "fe602179bcc15125f252ecffdef56321d9799fa12030b42f9dd562c6549fa8a7"
+      },
       "source": {
         "authors": [
           "Mathilde Bouvel",
@@ -36,7 +60,7 @@
         "revision": "b7eb0a05636fd9b9c0368af4f23ebb2adcbbb243",
         "sha256": "2c27918b7c981194bc4131aa572e08ec15da33c36bd3573a28b7f5337ac7048c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fe602179bcc15125f252ecffdef56321d9799fa12030b42f9dd562c6549fa8a7"
     }
   }

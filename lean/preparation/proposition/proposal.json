@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The integer $n$ is positive and squarefree. Length one is included.",
+      "id": "squarefree-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n → Squarefree n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive squarefree integer $n$, let $P(n)=\\{k : k\\mid n,\\ 1<k<n\\}$, ordered by divisibility.",
+      "id": "divisor-poset-and-upward-closure",
+      "lean_fragment": "def SquarefreeIncreasingRootProfiles.ProperDivisor (n k : ℕ) : Prop :=\n  k ∣ n ∧ 1 < k ∧ k < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation $\\pi$ of $\\{1,\\ldots,n\\}$ admits an increasing $k$-root if its positions can be partitioned into $k$ subsequences of length $n/k$ whose values are strictly increasing in position order.",
+      "id": "equal-increasing-fibers",
+      "lean_fragment": "∃ part : Fin n → Fin k,\n    (∀ c : Fin k, (Finset.univ.filter fun i : Fin n => part i = c).card = n / k) ∧\n    (∀ i j : Fin n, i < j → part i = part j → π i < π j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every upward-closed subset $U$ of $P(n)$ is exactly $E^*(\\pi)$ for some permutation $\\pi$",
+      "id": "exact-profile-universality",
+      "lean_fragment": "∀ U : Set ℕ, ProperDivisorUpset n U → ∃ π : Equiv.Perm (Fin n), RootProfile π = U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following classification valid? Every upward-closed subset $U$ of $P(n)$ is exactly $E^*(\\pi)$ for some permutation $\\pi$ if and only if either $n$ has at most two distinct prime factors, or $n=pqr$ for primes $p<q<r$ and there are no nonnegative integers $a,b$ with $r=ap+bq$.",
+      "id": "arithmetic-classification",
+      "lean_fragment": "(SquarefreeIncreasingRootProfiles.AllProfiles n ↔\n      n.primeFactors.card ≤ 2 ∨\n        ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ p < q ∧ q < r ∧ n = p * q * r ∧\n          ¬ ∃ a b : ℕ, r = a * p + b * q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7eb0a05636fd9b9c0368af4f23ebb2adcbbb243",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target makes that question a biconditional for every positive squarefree n. It formalizes proper divisors, upward closure, equal increasing fibers, exact RootProfile realization, and the two arithmetic alternatives, with a separate permutation witness for each upset.",
+      "credit": "Bouvel, Fertin and Vialette pose the full-length question and prove upward closure in Lemma 5.1. The squarefree arithmetic criterion is credited to the pinned TrureTuring dossier.",
+      "motivation": "Section 5.2 asks for which positive integers n every upward-closed subset of P(n) corresponds to E*(π) for some π∈S_n. The frozen statement takes the explicit positive squarefree specialization.",
+      "statement": "For a positive squarefree integer $n$, let $P(n)=\\{k : k\\mid n,\\ 1<k<n\\}$, ordered by divisibility. A permutation $\\pi$ of $\\{1,\\ldots,n\\}$ admits an increasing $k$-root if its positions can be partitioned into $k$ subsequences of length $n/k$ whose values are strictly increasing in position order. Its increasing-root profile $E^*(\\pi)$ is the set of $k\\in P(n)$ for which it admits an increasing $k$-root.\n\nIs the following classification valid? Every upward-closed subset $U$ of $P(n)$ is exactly $E^*(\\pi)$ for some permutation $\\pi$ if and only if either $n$ has at most two distinct prime factors, or $n=pqr$ for primes $p<q<r$ and there are no nonnegative integers $a,b$ with $r=ap+bq$.",
+      "title": "Bouvel–Fertin–Vialette’s increasing-root profile question for squarefree lengths"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标对每个正平方自由 n 给出该性质与两种算术条件的双向等价。它形式化真因子、上闭性、等长递增纤维、精确 RootProfile 实现，并为每个上闭集分别量化排列见证。",
+      "credit": "Bouvel、Fertin 与 Vialette 提出全长度问题，并在引理 5.1 证明细分下的上闭性。平方自由算术判据归于固定的 TrureTuring 档案。",
+      "motivation": "论文 §5.2 询问哪些正整数 n 使 P(n) 的每个上闭子集都对应某个 π∈S_n 的 E*(π)。冻结题面取其中明确的正平方自由长度特化。",
+      "statement": "设 $n$ 为正平方自由整数，令 $P(n)=\\{k : k\\mid n,\\ 1<k<n\\}$，按整除关系排序。若可将 $\\{1,\\ldots,n\\}$ 的一个排列 $\\pi$ 的位置划分为 $k$ 个长度均为 $n/k$ 的子序列，且每个子序列的值按位置次序严格递增，则称 $\\pi$ 具有递增 $k$ 根。它的递增根谱 $E^*(\\pi)$ 由 $P(n)$ 中所有使 $\\pi$ 具有递增 $k$ 根的 $k$ 组成。\n\n下列分类是否成立？$P(n)$ 的每个上闭子集 $U$ 都恰好是某个排列 $\\pi$ 的 $E^*(\\pi)$，当且仅当 $n$ 至多有两个不同的质因数，或者 $n=pqr$，其中 $p<q<r$ 均为质数，且不存在满足 $r=ap+bq$ 的非负整数 $a,b$。",
+      "title": "Bouvel–Fertin–Vialette 递增根谱问题的平方自由长度情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-123443-290D-SquarefreeIncreasingRootProfiles",
+  "review_scope": {
+    "boundary_cases": "Length one is included. The endpoint divisors one and n are excluded from ProperDivisor. The empty upset is available, admissible fibers are nonempty, zero coefficients are allowed, and the first arithmetic alternative covers the zero-prime case.",
+    "correspondence": {
+      "conclusion": "The arithmetic-classification clause records AllProfiles n ↔ primeFactors.card ≤ 2 ∨ the ordered-prime product alternative with the negated nonnegative linear-span condition.",
+      "correspondence": "squarefree-domain maps the positive squarefree hypotheses on n. divisor-poset-and-upward-closure maps the proper-divisor poset and upward closure inside it. equal-increasing-fibers maps the partition into equal, nonempty, strictly increasing subsequences. exact-profile-universality maps set equality to the chosen upset with a permutation witness for each upset. arithmetic-classification maps the biconditional with the two arithmetic alternatives.",
+      "definitions": "The divisor-poset clause supplies ProperDivisor and ProperDivisorUpset, the fiber clause supplies IncreasingRoot, and the exact-profile clause supplies RootProfile and AllProfiles.",
+      "hypotheses": "The squarefree-domain clause supplies ∀ n : ℕ, 0 < n → Squarefree n →. Eligible root counts satisfy 1 < k < n and k ∣ n, while each increasing-root fiber has size n/k.",
+      "reviewer": "site-review-Q5zEh-uozeZWPkJ_-wjJGqyRjES-Hn8JoLhiutZmpGU",
+      "scope": "The retained scope is positive squarefree lengths, including length one, with the paper question, Lemma 5.1 credit, and the pinned TrureTuring arithmetic classification preserved.",
+      "source_statement": "The first question in §5.2 asks when every upward-closed subset of P(n) corresponds to E*(π) for some π∈S_n, and the frozen statement specializes this question to positive squarefree n."
+    },
+    "dependencies": "The frozen checks use Mathlib squarefreeness, finite sets, Fin orders, Equiv.Perm, prime-factor finsets, and primality. The source anchors are §1.2 p. 2, §5.1 p. 31, §5.2 p. 33, and the pinned TrureTuring dossier.",
+    "domains": "n ranges over ℕ. Fin n carries the positions and values of permutations. Root counts, divisors, coefficients, and prime-factor expressions use ℕ, and n.primeFactors.card counts distinct prime factors.",
+    "nonvacuity": "The domain contains length one, every positive prime length, and composite examples such as six and thirty. At length six the divisors two and three are incomparable, and the arithmetic examples 2·3·5 and 3·5·7 distinguish the two three-prime tests.",
+    "preparer": "site-publication-b7eb0a05636fd9b9c0368af4f23ebb2adcbbb243",
+    "reviewer": "site-review-Q5zEh-uozeZWPkJ_-wjJGqyRjES-Hn8JoLhiutZmpGU",
+    "source_sha256": "2c27918b7c981194bc4131aa572e08ec15da33c36bd3573a28b7f5337ac7048c",
+    "target_digest": "fe602179bcc15125f252ecffdef56321d9799fa12030b42f9dd562c6549fa8a7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mathilde Bouvel",
+      "Guillaume Fertin",
+      "Stéphane Vialette"
+    ],
+    "locator": "§5.2, p. 33, first question in the paragraph beginning “Generally, several questions may be asked on the root profiles that can appear.” Squarefree-length specialization.",
+    "path": "README.md",
+    "prior_credit": "Bouvel, Fertin, and Vialette prove upward closure by refinement in Lemma 5.1 and ask which positive lengths realize every upward-closed subset. The pinned TrureTuring dossier records the classification of the squarefree lengths.",
+    "revision": "b7eb0a05636fd9b9c0368af4f23ebb2adcbbb243",
+    "sha256": "2c27918b7c981194bc4131aa572e08ec15da33c36bd3573a28b7f5337ac7048c"
+  },
+  "source_digest": "2c27918b7c981194bc4131aa572e08ec15da33c36bd3573a28b7f5337ac7048c",
+  "sources": {
+    "README.md": {
+      "sha256": "2c27918b7c981194bc4131aa572e08ec15da33c36bd3573a28b7f5337ac7048c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Squarefree.Basic\nimport Mathlib.Data.Nat.PrimeFin\nimport Mathlib.GroupTheory.Perm.Basic\n\n/-- The nontrivial proper divisors used as numbers of subsequences. -/\ndef SquarefreeIncreasingRootProfiles.ProperDivisor (n k : ℕ) : Prop :=\n  k ∣ n ∧ 1 < k ∧ k < n\n\n/-- Label the positions by their subsequence, with equal-size, increasing fibers. -/\ndef SquarefreeIncreasingRootProfiles.IncreasingRoot {n : ℕ}\n    (π : Equiv.Perm (Fin n)) (k : ℕ) : Prop :=\n  ∃ part : Fin n → Fin k,\n    (∀ c : Fin k, (Finset.univ.filter fun i : Fin n => part i = c).card = n / k) ∧\n    (∀ i j : Fin n, i < j → part i = part j → π i < π j)\n\ndef SquarefreeIncreasingRootProfiles.RootProfile {n : ℕ}\n    (π : Equiv.Perm (Fin n)) : Set ℕ :=\n  {k | ProperDivisor n k ∧ IncreasingRoot π k}\n\ndef SquarefreeIncreasingRootProfiles.ProperDivisorUpset (n : ℕ) (U : Set ℕ) : Prop :=\n  (∀ k ∈ U, ProperDivisor n k) ∧\n  (∀ k ∈ U, ∀ l : ℕ, ProperDivisor n l → k ∣ l → l ∈ U)\n\ndef SquarefreeIncreasingRootProfiles.AllProfiles (n : ℕ) : Prop :=\n  ∀ U : Set ℕ, ProperDivisorUpset n U → ∃ π : Equiv.Perm (Fin n), RootProfile π = U\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → Squarefree n →\n    (SquarefreeIncreasingRootProfiles.AllProfiles n ↔\n      n.primeFactors.card ≤ 2 ∨\n        ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ p < q ∧ q < r ∧ n = p * q * r ∧\n          ¬ ∃ a b : ℕ, r = a * p + b * q)\n",
+    "state": "preparing",
+    "target_digest": "fe602179bcc15125f252ecffdef56321d9799fa12030b42f9dd562c6549fa8a7"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length one satisfies positivity and squarefreeness. At length one the proper-divisor poset is empty and the identity realizes its empty upset.",
+      "clause": "squarefree-domain",
+      "conclusion": "For each qualifying length the target requires the stated equivalence between profile universality and the prime-factor criterion.",
+      "definitions": "Squarefree n is Mathlib’s squarefreeness predicate on natural numbers. For positive n it expresses that no prime square divides n.",
+      "dependencies": "The squarefree predicate uses Mathlib.Algebra.Squarefree.Basic. Fin n supplies the positions and values for permutations of that length.",
+      "hypotheses": "The explicit premises 0 < n and Squarefree n give the positive squarefree domain stated in the frozen manuscript.",
+      "nonvacuity": "Length one and each positive prime length are in the domain. The statement also applies to composites such as six and thirty.",
+      "quantifiers": "The target quantifies over every natural number n and applies the classification to each n satisfying the two length conditions.",
+      "scope_and_credit": "Section 5.2 of arXiv v1 asks for all positive lengths. The frozen manuscript explicitly selects the squarefree domain classified in the archived TrureTuring dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint divisors are excluded. The empty set satisfies the two universal conditions and is the sole upset when n is one or prime.",
+      "clause": "divisor-poset-and-upward-closure",
+      "conclusion": "Every eligible multiple of a divisor in U belongs to U. The predicate also excludes all elements outside the poset.",
+      "definitions": "ProperDivisor cuts out the divisors strictly between one and n. ProperDivisorUpset requires U to be contained in this set and closed upward for divisibility.",
+      "dependencies": "ProperDivisor is used by both RootProfile and ProperDivisorUpset, so their ambient divisor sets coincide.",
+      "hypotheses": "Closure starts from k in U and reaches only l that are proper divisors of n and are multiples of k.",
+      "nonvacuity": "For n equal to six, the eligible divisors two and three are incomparable, so either singleton satisfies the closure condition.",
+      "quantifiers": "ProperDivisorUpset tests membership of every k in U and closure for every admissible l with k dividing l.",
+      "scope_and_credit": "The ambient poset and its divisibility order are from §5.1, p. 31. Lemma 5.1 establishes closure of actual profiles in this order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an admissible k, n/k is positive and hence each fiber is nonempty. No root counts at the two endpoint divisors enter the profile.",
+      "clause": "equal-increasing-fibers",
+      "conclusion": "Each fiber has n/k positions and values strictly increase when the positions in the fiber increase.",
+      "definitions": "The fibers partition Fin n by the labels in Fin k. Sorting a fiber in position order gives its subsequence. Relabeling a partition yields such a map.",
+      "dependencies": "The definition uses the order on Fin n and the cardinality of a filtered finite set. Equiv.Perm ensures the values form a permutation.",
+      "hypotheses": "Profile membership imposes 1 < k < n and k ∣ n. For these k, natural-number division gives the exact common size n/k.",
+      "nonvacuity": "At every admissible k the increasing permutation admits the partition into consecutive blocks of length n/k.",
+      "quantifiers": "There exists one labeling part. The cardinality is checked for every label, and the strict increase condition is checked for every pair of positions in the same fiber.",
+      "scope_and_credit": "The partition and strict increase requirements come from §1.2, p. 2. The frozen Lean code represents the parts using labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The increasing permutation realizes the full profile. The decreasing permutation realizes the empty profile since every eligible part length exceeds one.",
+      "clause": "exact-profile-universality",
+      "conclusion": "Set equality realizes all counts in U and excludes every other eligible count for the same witnessing permutation.",
+      "definitions": "RootProfile contains exactly the natural k with ProperDivisor n k and IncreasingRoot π k. AllProfiles uses equality of this set with U.",
+      "dependencies": "AllProfiles uses the same ProperDivisor and IncreasingRoot predicates through RootProfile that define the manuscript’s exact root spectrum.",
+      "hypotheses": "Only upsets contained in P(n) impose a realization requirement. The target’s outer hypotheses control the eligible lengths.",
+      "nonvacuity": "The empty set is always an upset. At a length with incomparable divisors there are also intermediate upsets with distinct realization requirements.",
+      "quantifiers": "Every U is quantified before the existential permutation. The witness can depend on U and has the same fixed length n.",
+      "scope_and_credit": "The exact spectrum is defined on p. 31. The universal realization property is the first question of §5.2 on p. 33.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One has no prime factors and satisfies the first alternative. Four or more distinct prime factors satisfy neither alternative. Coefficients equal to zero are allowed.",
+      "clause": "arithmetic-classification",
+      "conclusion": "Profile universality implies one of the two arithmetic alternatives, and either alternative implies profile universality.",
+      "definitions": "The finite set n.primeFactors counts distinct primes. The natural coefficients a and b encode the nonnegative additive span of p and q.",
+      "dependencies": "The criterion uses Mathlib prime-factor finsets and primality. Its left side uses AllProfiles with the separate permutation quantifier for each upset.",
+      "hypotheses": "The equivalence applies to positive squarefree n. The three-prime alternative requires primality, strict ordering and the exact equality n = p*q*r.",
+      "nonvacuity": "For instance, the three-prime tests at 2*3*5 and 3*5*7 differ since five is 2+3 and seven is outside the nonnegative span of three and five.",
+      "quantifiers": "At each allowed n, the second alternative existentially quantifies three ordered primes and negates the existence of a pair of natural coefficients.",
+      "scope_and_credit": "The arithmetic criterion is recorded in the pinned TrureTuring dossier. Bouvel, Fertin and Vialette posed the full-length question and proved refinement as Lemma 5.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cae154f4a90c63d51c0877822e7f970292bf8d94bda95eccb014460b03b548f5",
+  "repository": "lean4human/L4H-20261209-123443-290D-SquarefreeIncreasingRootProfiles",
+  "reviewer_operation": "site-review-Q5zEh-uozeZWPkJ_-wjJGqyRjES-Hn8JoLhiutZmpGU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement retains the paper’s exact realization question on the explicit positive squarefree domain. The Lean definitions preserve proper divisibility, the equal nonempty increasing parts, upward closure within the poset, and equality to each prescribed upset with a permutation chosen separately. The biconditional includes both arithmetic alternatives, allows zero coefficients and includes length one. Section 5.2 supplies the question, §5.1 supplies refinement and the profile, and the pinned TrureTuring dossier supplies the arithmetic criterion.",
+  "source_digest": "2c27918b7c981194bc4131aa572e08ec15da33c36bd3573a28b7f5337ac7048c",
+  "target_id": "proposition"
+}

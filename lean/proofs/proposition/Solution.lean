@@ -3,8 +3,6 @@ import Target
 import D5.S3.Combinatorics.Permutation.IncreasingRoots.ExactClassification
 import D5.S3.Combinatorics.Permutation.IncreasingRoots.SquarefreeClassification
 
-set_option autoImplicit false
-
 open D5.S3.Combinatorics.Permutation.IncreasingRoots
 
 private theorem wishpool_rootProfile_eq {n : ℕ} (hn : 0 < n) (π : Equiv.Perm (Fin n)) :
